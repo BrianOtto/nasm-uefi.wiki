@@ -167,7 +167,9 @@ _start:
 &nbsp;&nbsp;&nbsp;&nbsp;call [rcx + EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL.OutputString]
 
 &nbsp;&nbsp;&nbsp;&nbsp;; loop forever so we can see the string before the UEFI application exits
-&nbsp;&nbsp;&nbsp;&nbsp;jmp loopForever codesize equ $ - $$
+&nbsp;&nbsp;&nbsp;&nbsp;jmp loopForever
+
+codesize equ $ - $$
 
 ; contains nothing - but it is required by UEFI
 section .reloc
