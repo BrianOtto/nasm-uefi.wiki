@@ -16,7 +16,7 @@ We will be using option #4 which will ...
 <li>build the UEFI application with <strong>NASM</strong> and <strong>link</strong></li>
 <li>copy the UEFI application to the virtual hard disk</li>
 <li>launch <strong>Qemu</strong> with the UEFI firmware and virtual hard disk enabled</li> 
-<ul>
+</ul>
 
 This will boot a virtual machine that runs the UEFI application and loads our kernel. This file, along with the rest in this article, can be download from <a href="https://github.com/BrianOtto/nasm-uefi" target="_blank" rel="noopener">GitHub</a> under the <a href="https://opensource.org/licenses/ISC" target="_blank" rel="noopener">ISC License</a>.
 
@@ -248,11 +248,7 @@ EXIT /B %EXITCODE%
 In order to boot a kernel, we will need to extend our support of the <a href="http://www.uefi.org/sites/default/files/resources/UEFI Spec 2_7_A Sept 6.pdf" target="_blank" rel="noopener">UEFI specification</a>. I have done this below in a small library that defines the error codes, signatures, GUIDs and structures needed to support the UEFI protocols and services. I have also written some wrappers to make the UEFI function calls easier to understand and manage. This code uses the same <a href="http://www.uefi.org/sites/default/files/resources/UEFI Spec 2_7_A Sept 6.pdf#G6.1000069" target="_blank" rel="noopener">calling conventions</a> used by UEFI on x64 platforms.
 
 <blockquote>
-<div>The caller passes the first four integer arguments in registers. The integer values are passed from left to right in Rcx, Rdx, R8, and R9 registers. The caller passes arguments five and above onto the stack.</div><p/>
-<div>
-<div>The registers Rax, Rcx Rdx R8, R9, R10, R11, and XMM0-XMM5 are volatile and are, therefore, destroyed on function calls.</div><p/>
-<div>The registers RBX, RBP, RDI, RSI, R12, R13, R14, R15, and XMM6-XMM15 are considered nonvolatile and must be saved and restored by a function that uses them.</div>
-</div>
+The caller passes the first four integer arguments in registers. The integer values are passed from left to right in Rcx, Rdx, R8, and R9 registers. The caller passes arguments five and above onto the stack. The registers Rax, Rcx Rdx R8, R9, R10, R11, and XMM0-XMM5 are volatile and are, therefore, destroyed on function calls. The registers RBX, RBP, RDI, RSI, R12, R13, R14, R15, and XMM6-XMM15 are considered nonvolatile and must be saved and restored by a function that uses them.
 </blockquote>
 
 #### kernel-efi.asm
