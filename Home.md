@@ -6,6 +6,6 @@ Anyway, I hope they are useful to someone out there. Cheers!
 
 ## OS Development on Windows
 
-[Part 1: Building a UEFI Application in NASM](Part-1:-Building-a-UEFI-Application-in-NASM)
+[Part 1: Building a UEFI Application in NASM](https://github.com/BrianOtto/nasm-uefi/wiki/Part-1:-Building-a-UEFI-Application-in-NASM)
 
-[Part 2: Booting a 64-Bit Kernel from UEFI](Part-2:-Booting-a-64-Bit-Kernel-from-UEFI)
+[Part 2: Booting a 64-Bit Kernel from UEFI](https://github.com/BrianOtto/nasm-uefi/wiki/Part-2:-Booting-a-64-Bit-Kernel-from-UEFI)
