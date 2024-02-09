@@ -1,4 +1,6 @@
-This is a series of articles on developing your own operating system. We will be focusing on modern techniques, like UEFI booting and 64-bit assembly, and everything will be created from scratch. I will be going step-by-step, explaining every tool we use and every line of code, so that you have a thorough understanding of the process. You should be able to copy-paste these steps and get the same results I am describing. In addition, we will be doing this on Windows and using the tools available on this platform only. OS development is almost exclusively done on UNIX-like systems because the tools are more readily available and documented. I hope to show you how easy this is to do on Windows too.
+This is a series of articles on developing your own operating system. We will be focusing on modern techniques, like UEFI booting and 64-bit assembly, and everything will be created from scratch. I will be going step-by-step, explaining every tool we use and every line of code, so that you have a thorough understanding of the process. You should be able to copy-paste these steps and get the same results I am describing.
+
+In addition, we will be doing this on Windows and using the tools available on this platform only. OS development is almost exclusively done on UNIX-like systems because the tools are more readily available and documented. I hope to show you how easy this is to do on Windows too.
 
 <h3>Requirements</h3>
 
@@ -12,7 +14,15 @@ The techniques described in these articles have been tested on <strong>Windows 1
 
 <h3>What is UEFI ?</h3>
 
-<a href="http://uefi.org/specifications" target="_blank" rel="noopener">UEFI</a> is the firmware that loads up during a computer's boot process. It provides runtime and boot services to the operating system and it's loader. It is a replacement for the legacy BIOS that has been prevalent since <a href="https://en.wikipedia.org/wiki/CP/M" target="_blank" rel="noopener">CP/M</a> first started using one in 1975. UEFI provides support for larger hard drives, more security features and the handling of mouse, text and graphics. Most modern computers ship with UEFI support and by 2020 this will be ubiquitous because Intel plans on <a href="http://www.uefi.org/sites/default/files/resources/Brian_Richardson_Intel_Final.pdf" target="_blank" rel="noopener">ending their support</a> for legacy BIOS systems. This means your OS will need to use UEFI booting techniques to stay relevant in the near future. <h3>Creating a Virtual Hard Disk for UEFI</h3> The UEFI specification allows you to create applications that the firmware can run during the boot process. This is what we will use to load the operating system. These applications must be stored on a FAT12, FAT16 or FAT32 file system and located on a hard disk with a GPT partition. So our first step is to create a virtual hard disk to store the application on. Launch <strong>Visual Studio 2017</strong> &gt; <strong>x64 Native Tools Command Prompt for VS 2017</strong> by right-clicking on it and choosing <strong>More</strong> &gt; <strong>Run as administrator</strong>. This will allow you to run system commands without Windows asking for your permission every time.
+<a href="http://uefi.org/specifications" target="_blank" rel="noopener">UEFI</a> is the firmware that loads up during a computer's boot process. It provides runtime and boot services to the operating system and it's loader. It is a replacement for the legacy BIOS that has been prevalent since <a href="https://en.wikipedia.org/wiki/CP/M" target="_blank" rel="noopener">CP/M</a> first started using one in 1975. UEFI provides support for larger hard drives, more security features and the handling of mouse, text and graphics.
+
+Most modern computers ship with UEFI support and by 2020 this will be ubiquitous because Intel plans on <a href="http://www.uefi.org/sites/default/files/resources/Brian_Richardson_Intel_Final.pdf" target="_blank" rel="noopener">ending their support</a> for legacy BIOS systems. This means your OS will need to use UEFI booting techniques to stay relevant in the near future.
+
+<h3>Creating a Virtual Hard Disk for UEFI</h3>
+
+The UEFI specification allows you to create applications that the firmware can run during the boot process. This is what we will use to load the operating system. These applications must be stored on a FAT12, FAT16 or FAT32 file system and located on a hard disk with a GPT partition. So our first step is to create a virtual hard disk to store the application on.
+
+Launch <strong>Visual Studio 2017</strong> &gt; <strong>x64 Native Tools Command Prompt for VS 2017</strong> by right-clicking on it and choosing <strong>More</strong> &gt; <strong>Run as administrator</strong>. This will allow you to run system commands without Windows asking for your permission every time.
 
 <p>
 
