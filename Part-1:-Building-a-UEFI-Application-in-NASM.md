@@ -236,4 +236,4 @@ You have two options to run your UEFI application. You can emulate a UEFI device
 
 <h3>Next Steps</h3>
 
-In the <a href="OSDev-Part2````````">next article</a>, we will automate the build / launch process with a batch script and add more support for the UEFI spec. The UEFI application will also be updated to load a kernel and draw to the screen.
+In the <a href="OSDev-Part2">next article</a>, we will automate the build / launch process with a batch script and add more support for the UEFI spec. The UEFI application will also be updated to load a kernel and draw to the screen.
