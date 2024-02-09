@@ -249,13 +249,11 @@ In order to boot a kernel, we will need to extend our support of the <a href="ht
 
 I have also written some wrappers to make the UEFI function calls easier to understand and manage. This code uses the same <a href="http://www.uefi.org/sites/default/files/resources/UEFI Spec 2_7_A Sept 6.pdf#G6.1000069" target="_blank" rel="noopener">calling conventions</a> used by UEFI on x64 platforms.
 
-<blockquote>
-The caller passes the first four integer arguments in registers. The integer values are passed from left to right in Rcx, Rdx, R8, and R9 registers. The caller passes arguments five and above onto the stack.
+<blockquote>The caller passes the first four integer arguments in registers. The integer values are passed from left to right in Rcx, Rdx, R8, and R9 registers. The caller passes arguments five and above onto the stack.</blockquote>
 
-The registers Rax, Rcx Rdx R8, R9, R10, R11, and XMM0-XMM5 are volatile and are, therefore, destroyed on function calls.
+<blockquote>The registers Rax, Rcx Rdx R8, R9, R10, R11, and XMM0-XMM5 are volatile and are, therefore, destroyed on function calls.</blockquote>
 
-The registers RBX, RBP, RDI, RSI, R12, R13, R14, R15, and XMM6-XMM15 are considered nonvolatile and must be saved and restored by a function that uses them.
-</blockquote>
+<blockquote>The registers RBX, RBP, RDI, RSI, R12, R13, R14, R15, and XMM6-XMM15 are considered nonvolatile and must be saved and restored by a function that uses them.</blockquote>
 
 #### kernel-efi.asm
 <pre><code>; Copyright 2018-2019 Brian Otto @ https://hackerpulp.com
@@ -623,9 +621,12 @@ Finally, I have added error handling throughout the functions and an error code 
 &nbsp;&nbsp;&nbsp;&nbsp;; set our error code
 &nbsp;&nbsp;&nbsp;&nbsp;mov rax, EFI_LOAD_ERROR
 
-; compare the signatures and return the error code when they don't match
-&nbsp;&nbsp;&nbsp;&nbsp;cmp rdx, rcx jne error
+&nbsp;&nbsp;&nbsp;&nbsp;; compare the signatures and return the error code when they don't match
+&nbsp;&nbsp;&nbsp;&nbsp;cmp rdx, rcx
+&nbsp;&nbsp;&nbsp;&nbsp;jne error
+
 &nbsp;&nbsp;&nbsp;&nbsp;mov rax, EFI_SUCCESS
+
 &nbsp;&nbsp;&nbsp;&nbsp;ret
 
 apiOutputHeader:
@@ -649,21 +650,27 @@ apiOutputHeader:
 &nbsp;&nbsp;&nbsp;&nbsp;mov rcx, [ptrSystemTable]
 &nbsp;&nbsp;&nbsp;&nbsp;mov rcx, [rcx + EFI_SYSTEM_TABLE.FirmwareRevision]
 &nbsp;&nbsp;&nbsp;&nbsp;call funIntegerToAscii
+
 &nbsp;&nbsp;&nbsp;&nbsp;ret
 
 apiGetFrameBuffer:
 &nbsp;&nbsp;&nbsp;&nbsp;; locate the first EFI_GRAPHICS_OUTPUT_PROTOCOL
-&nbsp;&nbsp;&nbsp;&nbsp;; and allocate a frame buffer call efiLocateProtocol
+&nbsp;&nbsp;&nbsp;&nbsp;; and allocate a frame buffer
+&nbsp;&nbsp;&nbsp;&nbsp;call efiLocateProtocol
+
 &nbsp;&nbsp;&nbsp;&nbsp;; get the base address of the frame buffer
 &nbsp;&nbsp;&nbsp;&nbsp;mov rcx, [ptrInterface]
 &nbsp;&nbsp;&nbsp;&nbsp;mov rcx, [rcx + EFI_GRAPHICS_OUTPUT_PROTOCOL.Mode]
 &nbsp;&nbsp;&nbsp;&nbsp;mov rcx, [rcx + EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE.FrameBufferBase]
+
 &nbsp;&nbsp;&nbsp;&nbsp;mov [ptrFrameBuffer], rcx
+
 &nbsp;&nbsp;&nbsp;&nbsp;ret
 
 apiExitUEFI:
 &nbsp;&nbsp;&nbsp;&nbsp;call efiGetMemoryMap
 &nbsp;&nbsp;&nbsp;&nbsp;call efiExitBootServices
+
 &nbsp;&nbsp;&nbsp;&nbsp;ret</code></pre>
 
 <h3>The New UEFI Application</h3>
