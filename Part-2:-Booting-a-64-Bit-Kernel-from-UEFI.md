@@ -676,6 +676,8 @@ apiExitUEFI:
 <h3>The New UEFI Application</h3>
 We are now at a point where we can re-write the UEFI application from our previous article. The new application includes our functions above and then proceeds to do the following ...
 
+<p>
+
 <ul>
 <li>save the data passed to us by the UEFI firmware</li>
 <li>verify we are working with UEFI firmware by validating its signature</li>
@@ -829,7 +831,7 @@ This means we no longer have access to the text output protocol and so debugging
 
 <em><strong>Congratulations, all your base are belong to us!</strong></em>
 
-<img src="https://hackerpulp.com/wp-content/uploads/2019/01/build.png" alt="Kernel" width="1080" height="540" class="alignleft size-full wp-image-805" />
+![](https://github.com/BrianOtto/nasm-uefi/blob/master/build.png?raw=true)
 
 <h3>Next Steps</h3>
 
