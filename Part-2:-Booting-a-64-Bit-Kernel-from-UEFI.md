@@ -1,8 +1,6 @@
-This is <strong>Part 2</strong> in a series of articles on developing your own operating system. Please read <a href="https://github.com/BrianOtto/nasm-uefi/wiki/Part-1:-Building-a-UEFI-Application-in-NASM">Part 1</a> before proceeding, as it will give you an introduction to the series.
+This is <strong>Part 2</strong> in a series of articles on developing your own operating system. Please read <a href="https://github.com/BrianOtto/nasm-uefi/wiki/Part-1:-Building-a-UEFI-Application-in-NASM">Part 1</a> before proceeding, as it will give you an introduction to the series. In addition, it details the software requirements and shows you how to get a UEFI application loaded onto a virtual hard disk and booted by a machine.
 
-In addition, it details the software requirements and shows you how to get a UEFI application loaded onto a virtual hard disk and booted by a machine. In this article, I have taken the previous steps and created a batch script to automate the entire process. This makes it very easy to experiment with changes and see the results immediately.
-
-At a high level, here is what the script does ...
+In this article, I have taken the previous steps and created a batch script to automate the entire process. This makes it very easy to experiment with changes and see the results immediately. At a high level, here is what the script does ...
 
 <ul>
 <li>it verifies you are running the script in the <strong>x64 Native Tools Command Prompt for VS 2017</strong></li>
